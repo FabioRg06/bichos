@@ -1,18 +1,116 @@
 /* Narración en vivo (frase corta sobre cada bicho) y globito de hover. */
-.narr{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%) translateY(4px);max-width:260px;width:max-content;
-  padding:3px 10px;border-radius:12px;background:rgba(25,25,25,.82);color:#fff;font-size:11.5px;line-height:1.35;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:6}
-.narr.on{opacity:1;transform:translateX(-50%)}
-.narr.fin{background:rgba(29,138,85,.9)}
-.narr.hush{opacity:0}
-#tip{position:absolute;top:0;left:0;z-index:25;max-width:280px;background:#fff;color:#1f1f1f;border:2px solid #1f1f1f;border-radius:12px;
-  padding:8px 12px;font-size:12.5px;line-height:1.4;filter:drop-shadow(0 3px 8px rgba(0,0,0,.3));opacity:0;transition:opacity .15s;pointer-events:none}
-#tip.on{opacity:1}
-#tip b{display:block;font-size:12px;margin-bottom:2px}
-#tip small{display:block;color:#777;margin-top:3px}
-.fig{width:100%;height:100%}.fig svg{width:100%;height:100%;overflow:visible;pointer-events:none}
-.a-code{animation:cd 5s ease-in-out infinite}@keyframes cd{0%,80%,100%{transform:translateY(0)}86%{transform:translateY(-3px)}92%{transform:translateY(0)}}
+.narr {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%) translateY(4px);
+  max-width: 260px;
+  width: max-content;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(25, 25, 25, 0.82);
+  color: #fff;
+  font-size: 11.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  pointer-events: none;
+  z-index: 6;
+}
+.narr.on {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+.narr.fin {
+  background: rgba(29, 138, 85, 0.9);
+}
+.narr.hush {
+  opacity: 0;
+}
+#tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  max-width: 280px;
+  background: #fff;
+  color: #1f1f1f;
+  border: 2px solid #1f1f1f;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+#tip.on {
+  opacity: 1;
+}
+#tip b {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+#tip small {
+  display: block;
+  color: #777;
+  margin-top: 3px;
+}
+.fig {
+  width: 100%;
+  height: 100%;
+}
+.fig svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.a-code {
+  animation: cd 5s ease-in-out infinite;
+}
+@keyframes cd {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  86% {
+    transform: translateY(-3px);
+  }
+  92% {
+    transform: translateY(0);
+  }
+}
 
-.narr i,.narr span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.narr i{font-style:italic;opacity:.75;font-size:11px}
-#tip i{display:block;font-style:italic;color:#555;margin-bottom:3px}
-.fila .narr{max-width:170px}.fila .slot.alto .narr{bottom:calc(100% + 50px)}
+.narr i,
+.narr span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.narr i {
+  font-style: italic;
+  opacity: 0.75;
+  font-size: 11px;
+}
+#tip i {
+  display: block;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 3px;
+}
+.fila .narr {
+  max-width: 170px;
+}
+.fila .slot.alto .narr {
+  bottom: calc(100% + 50px);
+}

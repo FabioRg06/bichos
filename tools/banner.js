@@ -1,7 +1,12 @@
 // Genera docs/banner.svg y docs/banner.png con los personajes reales de renderer.js.
 // Uso (desde la carpeta de la app): node_modules\electron\dist\electron.exe tools\banner.js
-const {app, BrowserWindow} = require('electron'), fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'docs'), W = 1600, H = 560;
+const { app, BrowserWindow } = require('electron'),
+  fs = require('fs'),
+  path = require('path');
+const ROOT = path.join(__dirname, '..'),
+  OUT = path.join(ROOT, 'docs'),
+  W = 1600,
+  H = 560;
 
 // Reutiliza las definiciones de personajes (todo lo anterior a la parte que toca el DOM).
 function personajes() {
@@ -10,37 +15,52 @@ function personajes() {
   return new Function(head + '\nreturn {C, cell};')();
 }
 
-const SCROLL = '<rect x="8" y="10" width="24" height="20" rx="3" fill="#F3E6CC" stroke="#8a6a3a" stroke-width="2"/><circle cx="8" cy="20" r="5" fill="#E6D3A8" stroke="#8a6a3a" stroke-width="2"/><circle cx="32" cy="20" r="5" fill="#E6D3A8" stroke="#8a6a3a" stroke-width="2"/><path d="M13 16h14M13 20h14M13 24h9" stroke="#8a6a3a" stroke-width="1.6"/>';
-const STAR = '<polygon points="20,3 25,15 38,15 27.5,23 31.5,36 20,28 8.5,36 12.5,23 2,15 15,15" fill="#F5B800" stroke="#a87b00" stroke-width="2" stroke-linejoin="round"/>';
+const SCROLL =
+  '<rect x="8" y="10" width="24" height="20" rx="3" fill="#F3E6CC" stroke="#8a6a3a" stroke-width="2"/><circle cx="8" cy="20" r="5" fill="#E6D3A8" stroke="#8a6a3a" stroke-width="2"/><circle cx="32" cy="20" r="5" fill="#E6D3A8" stroke="#8a6a3a" stroke-width="2"/><path d="M13 16h14M13 20h14M13 24h9" stroke="#8a6a3a" stroke-width="1.6"/>';
+const STAR =
+  '<polygon points="20,3 25,15 38,15 27.5,23 31.5,36 20,28 8.5,36 12.5,23 2,15 15,15" fill="#F5B800" stroke="#a87b00" stroke-width="2" stroke-linejoin="round"/>';
 const FONT = "'Segoe UI', 'Segoe UI Variable Display', system-ui, sans-serif";
 
 // [nombre, estado, x, y, tamaño]
 const ELENCO = [
-  ['Glup', 'pensando', 930, 70, 125], ['Nube', 'descansando', 1430, 85, 130], ['Zapi', 'maximo', 1300, 40, 120],
-  ['Bit', 'normal', 935, 262, 140], ['Capi', 'normal', 1085, 145, 215], ['Luma', 'feliz', 1395, 285, 145],
-  ['Bolo', 'feliz', 1070, 385, 130], ['Champi', 'normal', 1245, 380, 130],
+  ['Glup', 'pensando', 930, 70, 125],
+  ['Nube', 'descansando', 1430, 85, 130],
+  ['Zapi', 'maximo', 1300, 40, 120],
+  ['Bit', 'normal', 935, 262, 140],
+  ['Capi', 'normal', 1085, 145, 215],
+  ['Luma', 'feliz', 1395, 285, 145],
+  ['Bolo', 'feliz', 1070, 385, 130],
+  ['Champi', 'normal', 1245, 380, 130],
 ];
 
 // Animaciones idle/expresiones de la app: GitHub muestra el SVG como <img>, donde el CSS interno sí se anima.
 function css() {
-  const leer = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-  const reglas = (leer('style.css') + '\n' + leer('estado.css')).split('\n')
-    .filter(l => /^\.(b|ey|sp|orb|z|gl|tw|dt|a-|s-)|^@keyframes|keyframes/.test(l.trim()));
+  const leer = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const reglas = (leer('style.css') + '\n' + leer('estado.css'))
+    .split('\n')
+    .filter((l) => /^\.(b|ey|sp|orb|z|gl|tw|dt|a-|s-)|^@keyframes|keyframes/.test(l.trim()));
   return `<style>${reglas.join('\n')}</style>`;
 }
 
 function lanzamiento(trayecto, objeto, dur, inicio) {
-  return `<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur}s" begin="${inicio}s" repeatCount="indefinite"/>` +
-    `<animateMotion path="${trayecto}" dur="${dur}s" begin="${inicio}s" repeatCount="indefinite"/><g transform="translate(-20 -20)">${objeto}</g></g>`;
+  return (
+    `<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur}s" begin="${inicio}s" repeatCount="indefinite"/>` +
+    `<animateMotion path="${trayecto}" dur="${dur}s" begin="${inicio}s" repeatCount="indefinite"/><g transform="translate(-20 -20)">${objeto}</g></g>`
+  );
 }
 
 function banner(animado) {
-  const {C, cell} = personajes(), por = Object.fromEntries(C.map(c => [c.n, c]));
-  const estrellas = Array.from({length: 46}, (_, i) => {
-    const x = (i * 137.5) % W, y = (i * 89.3 + 23) % H, r = 0.8 + (i % 3) * 0.6;
+  const { C, cell } = personajes(),
+    por = Object.fromEntries(C.map((c) => [c.n, c]));
+  const estrellas = Array.from({ length: 46 }, (_, i) => {
+    const x = (i * 137.5) % W,
+      y = (i * 89.3 + 23) % H,
+      r = 0.8 + (i % 3) * 0.6;
     return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#fff" opacity="${0.12 + (i % 4) * 0.07}"/>`;
   }).join('');
-  const figuras = ELENCO.map(([n, s, x, y, t]) => cell(por[n], s).replace('<svg ', `<svg x="${x}" y="${y}" width="${t}" height="${t}" overflow="visible" `)).join('\n');
+  const figuras = ELENCO.map(([n, s, x, y, t]) =>
+    cell(por[n], s).replace('<svg ', `<svg x="${x}" y="${y}" width="${t}" height="${t}" overflow="visible" `),
+  ).join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1128"/><stop offset=".55" stop-color="#1B1840"/><stop offset="1" stop-color="#2B1C52"/></linearGradient>
@@ -68,11 +88,16 @@ ${figuras}
 }
 
 app.whenReady().then(async () => {
-  fs.mkdirSync(OUT, {recursive: true});
+  fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'banner.svg'), banner(true));
-  const svg = banner(false);  // el PNG es un cuadro fijo
+  const svg = banner(false); // el PNG es un cuadro fijo
   // Rasteriza el SVG en un <canvas> al tamaño exacto (no depende del tamaño de la ventana ni de la escala de pantalla).
-  const win = new BrowserWindow({width: 400, height: 300, show: false, webPreferences: {offscreen: true, sandbox: true}});
+  const win = new BrowserWindow({
+    width: 400,
+    height: 300,
+    show: false,
+    webPreferences: { offscreen: true, sandbox: true },
+  });
   await win.loadURL('data:text/html;charset=utf-8,<html><body></body></html>');
   const b64 = Buffer.from(svg).toString('base64');
   const dataUrl = await win.webContents.executeJavaScript(`new Promise((ok, mal) => {
