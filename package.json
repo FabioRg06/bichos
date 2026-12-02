@@ -1,1 +1,21 @@
-{"name":"bichos","version":"1.0.0","private":true,"main":"main.js","dependencies":{"@nut-tree-fork/nut-js":"4.2.6","dompurify":"3.5.0","electron":"45.5.0","marked":"18.4.0"},"devDependencies":{"rcedit":"5.0.2"}}
+{
+  "name": "bichos",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "dependencies": {
+    "@nut-tree-fork/nut-js": "4.2.6",
+    "dompurify": "3.5.0",
+    "electron": "45.5.0",
+    "marked": "18.4.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "rcedit": "5.0.2"
+  },
+  "description": "Bichos: equipo de agentes con interfaz Electron",
+  "scripts": {
+    "start": "electron .",
+    "format": "prettier --write ."
+  }
+}
