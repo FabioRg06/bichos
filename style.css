@@ -1,0 +1,52 @@
+.slot{position:absolute;width:80px;height:80px;cursor:grab;touch-action:none}.slot.drag{cursor:grabbing}.slot svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+html,body{height:100%;margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",sans-serif;user-select:none}
+#bubble{position:absolute;top:0;left:0;z-index:10;max-width:260px;background:#fff;color:#1f1f1f;border:2.5px solid #1f1f1f;border-radius:20px;padding:8px 14px;font-size:13.5px;line-height:1.4;
+ filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));opacity:0;transform:scale(.5);transform-origin:calc(var(--tail,30px) + 8px) 110%;transition:opacity .15s,transform .28s cubic-bezier(.3,1.6,.6,1);pointer-events:none}
+#bubble.below{transform-origin:calc(var(--tail,30px) + 8px) -10%}
+#bubble.on{opacity:1;transform:scale(1)}
+#bubble:before,#bubble:after{content:"";position:absolute;border-style:solid;border-color:transparent}
+#bubble:before{left:calc(var(--tail,30px) - 3px);bottom:-14px;border-width:14px 11px 0;border-top-color:#1f1f1f}
+#bubble:after{left:var(--tail,30px);bottom:-9px;border-width:10px 8px 0;border-top-color:#fff}
+#bubble.below:before{bottom:auto;top:-14px;border-width:0 11px 14px;border-color:transparent transparent #1f1f1f}
+#bubble.below:after{bottom:auto;top:-9px;border-width:0 8px 10px;border-color:transparent transparent #fff}
+#bw{display:block;font-size:12px;margin-bottom:2px}
+.b,.ey{transform-box:fill-box;transform-origin:center bottom}
+.a-bounce{animation:bo 2.4s cubic-bezier(.3,0,.7,1) infinite}@keyframes bo{0%,100%{transform:translateY(0) scale(1.05,.95)}15%{transform:translateY(-2px) scale(.97,1.03)}50%{transform:translateY(-10px)}}
+.a-twitch{animation:tc 6s infinite}@keyframes tc{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-5deg)}94%{transform:rotate(4deg)}97%{transform:rotate(-2deg)}}
+.a-wob{animation:wb 6s ease-in-out infinite}@keyframes wb{50%{transform:rotate(5deg) scale(1.02)}}
+.a-lean{animation:ln 7s ease-in-out infinite}@keyframes ln{0%,25%,100%{transform:rotate(0)}40%,70%{transform:rotate(-8deg) translateX(-3px)}}
+.a-sway{animation:sw 8s ease-in-out infinite}@keyframes sw{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.a-float{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-5px)}}
+.s-think{animation:th 3s ease-in-out infinite alternate}@keyframes th{from{transform:rotate(-7deg)}to{transform:rotate(3deg)}}
+.s-err{animation:er .35s steps(2) infinite}@keyframes er{0%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px) skewX(5deg)}}
+.s-max{animation:mx .1s linear infinite}@keyframes mx{50%{transform:translate(2px,-2px)}}
+.s-rest{animation:rs 4.5s ease-in-out infinite}@keyframes rs{50%{transform:scale(1.04,.96)}}
+.s-happy{animation:hp .8s ease-in-out infinite}@keyframes hp{50%{transform:translateY(-16px) rotate(-4deg)}}
+.ey{transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.sp,.orb{transform-box:fill-box;transform-origin:center;animation:spn 6s linear infinite}.orb{animation-duration:20s}@keyframes spn{to{transform:rotate(360deg)}}
+.z{animation:zz 2.4s ease-in infinite}@keyframes zz{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.gl{animation:gl .3s steps(2) infinite}@keyframes gl{50%{transform:translateX(12px)}}
+.tw,.dt{animation:tw 1.2s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.a-proud{animation:pr 6s ease-in-out infinite}@keyframes pr{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.05,1.07) translateY(-3px)}90%{transform:scale(1.02)}}
+.proj{position:absolute;left:0;top:0;width:36px;height:36px;z-index:15;pointer-events:none}.proj svg{width:100%;height:100%}
+.kick{animation:kk .35s ease-out}@keyframes kk{40%{transform:translateY(-10px) rotate(-8deg)}}
+.hit{animation:ht .5s ease-out}@keyframes ht{20%{transform:scale(1.15,.85)}50%{transform:scale(.95,1.08)}}
+.boom{animation:bm .5s steps(4)}@keyframes bm{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.rip{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid #F26B3A;z-index:30;pointer-events:none;animation:rp .7s ease-out forwards}@keyframes rp{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+.card{position:absolute;z-index:20;background:#fff;color:#1f1f1f;border:2.5px solid #1f1f1f;border-radius:16px;padding:10px 12px;font-size:13px;max-width:320px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
+.card b{display:block;font-size:12px;margin-bottom:4px}.card .q{white-space:pre-wrap;word-break:break-word;margin-bottom:10px;max-height:150px;overflow:auto;line-height:1.4}
+.card .row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.card button{font:inherit;font-weight:600;border:2px solid #1f1f1f;border-radius:10px;padding:4px 14px;background:#fff;color:#1f1f1f;cursor:pointer}
+.card button.yes{background:#2BB673;color:#fff;border-color:#1d8a55}.card button:active{transform:scale(.96)}
+.card textarea{width:280px;font:inherit;border:1.5px solid #bbb;border-radius:8px;padding:6px 8px;resize:none;outline:none;display:block}.card textarea:focus{border-color:#2F6FDE}.card textarea.err{border-color:#E24B4A}
+.card .chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:#444;cursor:pointer}.card .chk input{width:15px;height:15px;accent-color:#2F6FDE;margin:0}
+.a-nod{animation:nd 6s ease-in-out infinite}@keyframes nd{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}}
+
+/* scrollbars de los bichos: finos, redondeados, a juego con la burbuja */
+#bubble,.card .q,.card textarea{scrollbar-width:thin;scrollbar-color:#1f1f1f55 transparent}
+#bubble::-webkit-scrollbar,.card .q::-webkit-scrollbar,.card textarea::-webkit-scrollbar{width:6px;height:6px}
+#bubble::-webkit-scrollbar-track,.card .q::-webkit-scrollbar-track,.card textarea::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+#bubble::-webkit-scrollbar-thumb,.card .q::-webkit-scrollbar-thumb,.card textarea::-webkit-scrollbar-thumb{background:#1f1f1f55;border-radius:99px}
+#bubble::-webkit-scrollbar-thumb:hover,.card .q::-webkit-scrollbar-thumb:hover,.card textarea::-webkit-scrollbar-thumb:hover{background:#1f1f1faa}
+.slot{transition:left .35s ease,top .35s ease,opacity .25s,transform .25s}.slot.drag{transition:none}
+.slot.out{opacity:0;transform:scale(.6);pointer-events:none}

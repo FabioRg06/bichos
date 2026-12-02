@@ -1,0 +1,14 @@
+node_modules/
+runtime/
+backup-v*/
+*.bak*
+__pycache__/
+*.pyc
+logs/
+dist/
+out/
+positions.json
+config.json
+shot.png
+historial*.json
+respuestas*/
