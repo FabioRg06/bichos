@@ -1,0 +1,127 @@
+/* Datos de calidad de una tarea (detalle.js) y secciones extra de Configuración (ajustes.js). */
+.chip.ruta {
+  color: var(--c, var(--accent));
+  border-color: var(--c, var(--accent));
+  font-weight: 600;
+}
+.rev {
+  margin-top: 12px;
+  border-left: 4px solid #2bb673;
+}
+.rev.rev-bad {
+  border-left-color: #e24b4a;
+}
+.rev-nota {
+  margin-left: auto;
+  color: #f5b800;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+details[data-k='plan'],
+details[data-k='traza'] {
+  margin-top: 12px;
+}
+table.consumo {
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: var(--panel);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.consumo th,
+.consumo td {
+  border-bottom: 0.5px solid var(--border);
+  padding: 5px 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.consumo th:first-child,
+.consumo td:first-child {
+  text-align: left;
+}
+.consumo td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.consumo th {
+  color: var(--muted);
+  font-weight: 600;
+}
+.traza {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.tr-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.tr-row {
+  display: grid;
+  grid-template-columns: 64px 92px 1fr auto;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 2px 0 2px 24px;
+}
+.tr-row.bad .tr-nombre {
+  color: #e24b4a;
+}
+.tr-tipo {
+  color: var(--muted);
+}
+.tr-nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aj-out {
+  background: var(--code);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 260px;
+  overflow: auto;
+}
+.ajustes {
+  margin-top: 8px;
+}
+.ajustes > h2 {
+  display: inline-block;
+  margin-right: 10px;
+}
+.aj-card {
+  margin-bottom: 12px;
+}
+.aj-card .irow {
+  margin-top: 10px;
+}
+.aj-op {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.aj-lista {
+  display: grid;
+  gap: 8px;
+}
+.aj-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--border);
+}
+.aj-txt {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+.aj-form {
+  margin-top: 6px;
+}

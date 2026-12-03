@@ -1,18 +1,18 @@
-// Genera docs/banner.svg y docs/banner.png con los personajes reales de renderer.js.
+// Genera docs/banner.svg y docs/banner.png con los personajes reales de src/overlay/personajes.js.
 // Uso (desde la carpeta de la app): node_modules\electron\dist\electron.exe tools\banner.js
 const { app, BrowserWindow } = require('electron'),
   fs = require('fs'),
   path = require('path');
 const ROOT = path.join(__dirname, '..'),
+  OVERLAY = path.join(ROOT, 'src', 'overlay'),
   OUT = path.join(ROOT, 'docs'),
   W = 1600,
   H = 560;
 
-// Reutiliza las definiciones de personajes (todo lo anterior a la parte que toca el DOM).
+// Reutiliza las definiciones de personajes (el archivo no toca el DOM).
 function personajes() {
-  const src = fs.readFileSync(path.join(ROOT, 'renderer.js'), 'utf8');
-  const head = src.slice(0, src.search(/const bub\s*=/));
-  return new Function(head + '\nreturn {C, cell};')();
+  const src = fs.readFileSync(path.join(OVERLAY, 'personajes.js'), 'utf8');
+  return new Function(src + '\nreturn {C, cell};')();
 }
 
 const SCROLL =
@@ -35,8 +35,10 @@ const ELENCO = [
 
 // Animaciones idle/expresiones de la app: GitHub muestra el SVG como <img>, donde el CSS interno sí se anima.
 function css() {
-  const leer = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-  const reglas = (leer('style.css') + '\n' + leer('estado.css'))
+  const leer = (f) => fs.readFileSync(path.join(OVERLAY, f), 'utf8');
+  const reglas = ['style.css', 'animaciones.css', 'estado.css']
+    .map(leer)
+    .join('\n')
     .split('\n')
     .filter((l) => /^\.(b|ey|sp|orb|z|gl|tw|dt|a-|s-)|^@keyframes|keyframes/.test(l.trim()));
   return `<style>${reglas.join('\n')}</style>`;

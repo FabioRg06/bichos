@@ -1,0 +1,182 @@
+/* Tarjetas de la overlay: permisos, planes, preguntas y la caja de tarea de Capi (con dictado). */
+.card {
+  position: absolute;
+  z-index: 20;
+  background: #fff;
+  color: #1f1f1f;
+  border: 2.5px solid #1f1f1f;
+  border-radius: 16px;
+  padding: 10px 12px;
+  font-size: 13px;
+  max-width: 320px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+}
+.card b {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.card .q {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 10px;
+  max-height: 150px;
+  overflow: auto;
+  line-height: 1.4;
+}
+.card .row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.card button {
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid #1f1f1f;
+  border-radius: 10px;
+  padding: 4px 14px;
+  background: #fff;
+  color: #1f1f1f;
+  cursor: pointer;
+}
+.card button.yes {
+  background: #2bb673;
+  color: #fff;
+  border-color: #1d8a55;
+}
+.card button:active {
+  transform: scale(0.96);
+}
+.card textarea {
+  width: 280px;
+  font: inherit;
+  border: 1.5px solid #bbb;
+  border-radius: 8px;
+  padding: 6px 8px;
+  resize: none;
+  outline: none;
+  display: block;
+}
+.card textarea:focus {
+  border-color: #2f6fde;
+}
+.card textarea.err {
+  border-color: #e24b4a;
+}
+.card .chk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #444;
+  cursor: pointer;
+}
+.card .chk input {
+  width: 15px;
+  height: 15px;
+  accent-color: #2f6fde;
+  margin: 0;
+}
+/* scrollbars de los bichos: finos, redondeados, a juego con la burbuja */
+#bubble,
+.card .q,
+.card textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #1f1f1f55 transparent;
+}
+#bubble::-webkit-scrollbar,
+.card .q::-webkit-scrollbar,
+.card textarea::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+#bubble::-webkit-scrollbar-track,
+.card .q::-webkit-scrollbar-track,
+.card textarea::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+#bubble::-webkit-scrollbar-thumb,
+.card .q::-webkit-scrollbar-thumb,
+.card textarea::-webkit-scrollbar-thumb {
+  background: #1f1f1f55;
+  border-radius: 99px;
+}
+#bubble::-webkit-scrollbar-thumb:hover,
+.card .q::-webkit-scrollbar-thumb:hover,
+.card textarea::-webkit-scrollbar-thumb:hover {
+  background: #1f1f1faa;
+}
+.card.plan {
+  max-width: 460px;
+  width: 460px;
+}
+.card.plan .q {
+  max-height: 300px;
+}
+.card .ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.card .ops button {
+  font-weight: 500;
+  border-width: 1.5px;
+  text-align: left;
+}
+.card .ops button:hover {
+  background: #eef3fd;
+}
+.card .row.libre {
+  align-items: center;
+}
+.card .row.libre input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  border: 1.5px solid #bbb;
+  border-radius: 8px;
+  padding: 4px 8px;
+  outline: none;
+}
+.card .row.libre input:focus {
+  border-color: #2f6fde;
+}
+.card button.mic {
+  margin-right: auto;
+  padding: 4px 9px;
+  display: flex;
+  align-items: center;
+}
+.card button.mic svg {
+  fill: #1f1f1f;
+  stroke: #1f1f1f;
+}
+.card button.mic.rec {
+  background: #e24b4a;
+  border-color: #a8302f;
+  animation: mic-pulso 1s ease-in-out infinite;
+}
+.card button.mic.rec svg {
+  fill: #fff;
+  stroke: #fff;
+}
+.card button.mic:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+@keyframes mic-pulso {
+  50% {
+    opacity: 0.6;
+  }
+}
+.card .voz-hint:empty {
+  display: none;
+}
+.card .voz-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #555;
+}

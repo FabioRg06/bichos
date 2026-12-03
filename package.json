@@ -2,7 +2,7 @@
   "name": "bichos",
   "version": "1.0.0",
   "private": true,
-  "main": "main.js",
+  "main": "src/main/index.js",
   "dependencies": {
     "@nut-tree-fork/nut-js": "4.2.6",
     "dompurify": "3.5.0",

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="animaciones.css" />
+    <link rel="stylesheet" href="estado.css" />
+    <link rel="stylesheet" href="tarjetas.css" />
+  </head>
+  <body>
+    <div id="bubble"><b id="bw"></b><span id="bt"></span></div>
+    <!-- Orden: estado.js antes de la lógica de los bichos; vista.js al final. -->
+    <script src="estado.js"></script>
+    <script src="personajes.js"></script>
+    <script src="escena.js"></script>
+    <script src="lanzamientos.js"></script>
+    <script src="tarjetas.js"></script>
+    <script src="voz.js"></script>
+    <script src="entrada.js"></script>
+    <script src="bichos.js"></script>
+    <script src="vista.js"></script>
+  </body>
+</html>
