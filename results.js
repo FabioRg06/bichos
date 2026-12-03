@@ -38,6 +38,8 @@ function renderList() {
   L.replaceChildren();
   document.getElementById('count').textContent = data.length || '';
   document.getElementById('teamBtn').classList.toggle('sel', view === 'team');
+  document.getElementById('integBtn').classList.toggle('sel', view === 'integ');
+  document.getElementById('provBtn').classList.toggle('sel', view === 'prov');
   for (const r of data) {
     const it = $('div', 'item' + (view === 'task' && r.ts === sel ? ' sel' : ''));
     it.onclick = () => select(r.ts);
@@ -245,6 +247,16 @@ document.getElementById('teamBtn').onclick = () => {
   view = 'team';
   renderList();
   openTeam(false);
+};
+document.getElementById('provBtn').onclick = () => {
+  view = 'prov';
+  renderList();
+  openProv();
+};
+document.getElementById('integBtn').onclick = () => {
+  view = 'integ';
+  renderList();
+  openInteg();
 };
 
 async function load(force) {

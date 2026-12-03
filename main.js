@@ -15,12 +15,18 @@ const {
 const fs = require('fs'),
   path = require('path'),
   { spawn } = require('child_process'),
-  team = require('./team-store');
+  team = require('./team-store'),
+  integ = require('./integraciones-store'),
+  prov = require('./proveedores-store');
 const { mouse, keyboard, Key, Button, Point, screen: nscreen } = require('@nut-tree-fork/nut-js');
 if (!app.requestSingleInstanceLock()) {
   app.quit();
   process.exit(0);
 }
+// Relanzar la app (acceso directo, exe, `bichos start`) es una vía de vuelta que no depende de hacer clic en la overlay.
+app.on('second-instance', () => {
+  if (win && tray) setVis(true);
+});
 const AUMID = 'ai.bichos.desktop';
 app.setAppUserModelId(AUMID);
 // Windows toma el ícono de la barra de tareas y de las notificaciones del acceso directo con este AUMID;
@@ -70,6 +76,7 @@ const RID = /^[a-f0-9]{16}$/,
 let win,
   tray,
   visible = true,
+  atajoVis = 'Ctrl+Alt+B',
   scale = { sx: 1, sy: 1 },
   rwin = null;
 const HIST = path.join(BASE, 'historial'),
@@ -340,17 +347,28 @@ function circleIcon() {
     }
   return nativeImage.createFromBitmap(b, { width: s, height: s });
 }
+// Esconder/mostrar toda la overlay; `escondidos` en config.json hace que sobreviva a un reinicio.
 function setVis(v) {
   visible = v;
   if (v) win.showInactive();
   else win.hide();
-  refreshTray();
+  if (cfg().escondidos !== !v) setCfg('escondidos', !v);
+  else refreshTray();
+}
+function registrarAtajoVis() {
+  for (const [acc, label] of [
+    ['Control+Alt+B', 'Ctrl+Alt+B'],
+    ['Control+Alt+Shift+B', 'Ctrl+Alt+Shift+B'],
+  ])
+    if (globalShortcut.register(acc, () => setVis(!visible))) return (atajoVis = label);
+  atajoVis = '';
+  console.warn('Ctrl+Alt+B y Ctrl+Alt+Shift+B están ocupados; usa la bandeja o «bichos aparecer».');
 }
 function refreshTray() {
   const m = modo(),
     vi = vista();
   tray.setToolTip(
-    'Bichos · Aprobaciones: ' + (aprob() === 'auto' ? 'automáticas' : 'manuales') + ' · PC: ' + MLABEL[m],
+    'Bichos' + (visible ? '' : ' (escondidos: clic aquí para mostrarlos)') + ' · Aprobaciones: ' + (aprob() === 'auto' ? 'automáticas' : 'manuales') + ' · PC: ' + MLABEL[m],
   );
   tray.setContextMenu(
     Menu.buildFromTemplate([
@@ -362,7 +380,10 @@ function refreshTray() {
         },
       },
       { label: 'Ver al equipo: conversación y resultados (Ctrl+Alt+R)', click: () => openResults() },
-      { label: visible ? 'Esconder (Ctrl+Alt+B)' : 'Mostrar (Ctrl+Alt+B)', click: () => setVis(!visible) },
+      {
+        label: (visible ? 'Ocultar todos' : 'Mostrar todos') + (atajoVis ? ` (${atajoVis})` : ''),
+        click: () => setVis(!visible),
+      },
       {
         label: 'En pantalla',
         submenu: [
@@ -472,7 +493,9 @@ function create() {
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.loadFile('index.html');
-  win.once('ready-to-show', () => win.showInactive());
+  win.once('ready-to-show', () => {
+    if (visible) win.showInactive();
+  });
 }
 
 const KEYMAP = {
@@ -590,6 +613,56 @@ async function pc(action, a) {
   throw new Error('Acción desconocida');
 }
 
+// Diagnóstico (bichos diag): estado de la ventana y de cada bicho + captura de la overlay, en %APPDATA%\bichos\diag.*
+async function diag(panel) {
+  const dir = app.getPath('userData');
+  const out = { visible, ventana: win.isVisible(), bounds: win.getBounds(), cfg: cfg(), vista: vista() };
+  try {
+    out.pagina = await win.webContents.executeJavaScript(
+      `({ancho: innerWidth, alto: innerHeight, V: typeof V === 'undefined' ? 'sin V' : V, bichos: Object.fromEntries(Object.entries(S).map(([n, o]) => [n, {x: o.x, y: o.y, visto: o.visto, clases: o.el.className, rect: o.el.getBoundingClientRect().toJSON()}]))})`,
+    );
+  } catch (e) {
+    out.error = String(e && e.message);
+  }
+  try {
+    fs.writeFileSync(path.join(dir, 'diag.png'), (await win.webContents.capturePage()).toPNG());
+  } catch (e) {
+    out.errorCaptura = String(e && e.message);
+  }
+  if (rwin && !rwin.isDestroyed()) {
+    try {
+      if (/^[a-z]+Btn$/i.test(panel)) {
+        await rwin.webContents.executeJavaScript(`document.getElementById(${JSON.stringify(panel)})?.click()`);
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+      fs.writeFileSync(path.join(dir, 'diag-resultados.png'), (await rwin.webContents.capturePage()).toPNG());
+    } catch (e) {
+      out.errorResultados = String(e && e.message);
+    }
+  }
+  fs.writeFileSync(path.join(dir, 'diag.json'), JSON.stringify(out, null, 1));
+}
+
+// «Probar conexión» del panel Proveedor: el lanzador hace una pregunta mínima con el proveedor activo.
+function probarProveedor() {
+  return new Promise((ok) => {
+    const c = spawn('wsl.exe', ['-e', '/home/fabio/.local/bin/bichos', 'proveedor', 'probar'], { windowsHide: true });
+    let out = '';
+    const fin = (r) => {
+      clearTimeout(t);
+      ok(r);
+    };
+    const t = setTimeout(() => {
+      c.kill();
+      fin({ ok: false, error: 'No respondió en 2 minutos.' });
+    }, 120000);
+    c.stdout.on('data', (b) => (out += b));
+    c.stderr.on('data', (b) => (out += b));
+    c.on('error', (e) => fin({ ok: false, error: e.message }));
+    c.on('close', (code) => fin(code === 0 ? { ok: true, texto: str(out, 400) } : { ok: false, error: str(out, 600) || 'Falló.' }));
+  });
+}
+
 function handle(ev) {
   if (!ev || typeof ev !== 'object') return;
   const cmd = str(ev.cmd, 10);
@@ -600,6 +673,7 @@ function handle(ev) {
   if (cmd === 'modo' || cmd === 'aprob') return refreshTray();
   if (cmd === 'results') return openResults();
   if (cmd === 'vista') return pushVista();
+  if (cmd === 'diag') return diag(str(ev.panel, 20));
   if (cmd === 'throw') {
     if (WHO.includes(ev.from) && WHO.includes(ev.to) && ITEMS.includes(ev.item))
       win.webContents.send('ev', {
@@ -628,13 +702,7 @@ function handle(ev) {
     const who = WHO.includes(ev.who) ? ev.who : 'Capi',
       text = str(ev.text, 300);
     if (aprob() === 'auto' && !DANGER.test(text)) {
-      answer(id, { ok: true });
-      win.webContents.send('ev', {
-        who,
-        state: 'maximo',
-        text: '✓ Auto: ' + text.replace(/^¿Me dejas /, '').slice(0, 140),
-        ms: 3500,
-      });
+      answer(id, { ok: true }); // silencioso: el comando queda en los pasos de la ventana de resultados (Ctrl+Alt+R)
       return;
     }
     setVis(true);
@@ -718,11 +786,14 @@ function poll() {
 
 app.whenReady().then(() => {
   ensureShortcut();
+  visible = cfg().escondidos !== true;
   create();
   tray = new Tray(icon());
+  registrarAtajoVis();
   refreshTray();
   tray.on('click', () => setVis(!visible));
-  globalShortcut.register('Control+Alt+B', () => setVis(!visible));
+  if (!visible)
+    aviso(`Estamos escondidos. ${atajoVis ? atajoVis + ', ' : ''}el ícono de la bandeja o «bichos aparecer» nos traen.`);
   if (!globalShortcut.register('Control+Alt+R', () => openResults()))
     console.warn('Ctrl+Alt+R ya lo usa otra aplicación; abre la ventana desde la bandeja.');
   if (!globalShortcut.register('Control+Alt+M', toggleAcomodo))
@@ -735,6 +806,14 @@ app.whenReady().then(() => {
   ipcMain.handle('team-save', (e, d) =>
     fromResults(e) ? team.save(d) : { ok: false, error: 'No permitido' },
   );
+  ipcMain.handle('integ-load', (e) => (fromResults(e) ? integ.load() : { ok: false, error: 'No permitido' }));
+  ipcMain.handle('integ-save', (e, d) => (fromResults(e) ? integ.save(d) : { ok: false, error: 'No permitido' }));
+  ipcMain.handle('integ-remove', (e, id) =>
+    fromResults(e) ? integ.remove(id) : { ok: false, error: 'No permitido' },
+  );
+  ipcMain.handle('prov-load', (e) => (fromResults(e) ? prov.load() : { ok: false, error: 'No permitido' }));
+  ipcMain.handle('prov-save', (e, d) => (fromResults(e) ? prov.save(d) : { ok: false, error: 'No permitido' }));
+  ipcMain.handle('prov-probar', (e) => (fromResults(e) ? probarProveedor() : { ok: false, error: 'No permitido' }));
   ipcMain.handle('hist-list', () => readHist());
   ipcMain.handle('hist-stamp', () => histStamp());
   ipcMain.handle('open-file', async (_e, p) => {

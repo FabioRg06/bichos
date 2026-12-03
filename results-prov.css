@@ -1,0 +1,26 @@
+.prov .pnow {
+  font-weight: 600;
+  margin-right: 8px;
+}
+.ptag {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+}
+.pcard .irow {
+  margin-top: auto;
+}
+/* Pie de la barra lateral: un botón por fila (tres en una fila no caben). */
+.side-foot {
+  flex-direction: column;
+  gap: 2px;
+}
+.side-foot .nav {
+  flex: none;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 7px 10px;
+  white-space: nowrap;
+}

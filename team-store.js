@@ -140,4 +140,4 @@ const save = (d) =>
     return {};
   });
 
-module.exports = { load, loadOriginal, save, splitSobre, joinSobre, mergeAgents };
+module.exports = { load, loadOriginal, save, splitSobre, joinSobre, mergeAgents, writeAtomic };

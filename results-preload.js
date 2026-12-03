@@ -13,3 +13,13 @@ contextBridge.exposeInMainWorld('team', {
   original: () => ipcRenderer.invoke('team-original'),
   save: (d) => ipcRenderer.invoke('team-save', d),
 });
+contextBridge.exposeInMainWorld('integ', {
+  load: () => ipcRenderer.invoke('integ-load'),
+  save: (d) => ipcRenderer.invoke('integ-save', d),
+  remove: (id) => ipcRenderer.invoke('integ-remove', String(id)),
+});
+contextBridge.exposeInMainWorld('prov', {
+  load: () => ipcRenderer.invoke('prov-load'),
+  save: (d) => ipcRenderer.invoke('prov-save', d),
+  probar: () => ipcRenderer.invoke('prov-probar'),
+});

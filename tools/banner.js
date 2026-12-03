@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..'),
 // Reutiliza las definiciones de personajes (todo lo anterior a la parte que toca el DOM).
 function personajes() {
   const src = fs.readFileSync(path.join(ROOT, 'renderer.js'), 'utf8');
-  const head = src.slice(0, src.indexOf('const bub='));
+  const head = src.slice(0, src.search(/const bub\s*=/));
   return new Function(head + '\nreturn {C, cell};')();
 }
 

@@ -1,0 +1,135 @@
+.nav-ico {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.nav-ico svg {
+  fill: currentColor;
+  flex: none;
+}
+.nav-ico span {
+  display: block;
+}
+.igrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.icard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+.icard.on {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.ihead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iico {
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+.itt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.itag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--code);
+  color: var(--muted);
+}
+.idesc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.idest {
+  font-size: 11px;
+  background: var(--code);
+  padding: 2px 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iwarn {
+  margin: 0;
+  font-size: 12px;
+  color: #c98a00;
+}
+.irow {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+.iform {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.iform .pri {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+button.danger {
+  color: #e24b4a;
+}
+.isw {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex: none;
+  cursor: pointer;
+}
+.isw input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.isw span {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--border);
+  transition: background 0.15s;
+}
+.isw span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.isw input:checked + span {
+  background: var(--accent);
+}
+.isw input:checked + span::after {
+  transform: translateX(16px);
+}
+.isw input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

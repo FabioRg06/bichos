@@ -85,7 +85,7 @@ function area(value, rows, ph) {
 
 function aboutCard(sobre) {
   const v = mdToAbout(sobre),
-    c = $('div', 'card tcard'),
+    c = $('div', 'card tcard tm-card'),
     inputs = {};
   c.append(cardHead('Humano', 'Sobre ti', 'Capi lo lee antes de cada tarea para adaptarse a ti'));
   for (const [k, label, ph, , multi] of ABOUT) {
@@ -110,7 +110,7 @@ function cardHead(who, title, sub) {
 }
 
 function capiCard(text) {
-  const c = $('div', 'card tcard capi'),
+  const c = $('div', 'card tcard capi tm-card'),
     t = area(text, 14);
   t.classList.add('mono');
   c.append(
@@ -159,8 +159,15 @@ function agentCard(key, a) {
     model.append(o);
   }
   model.value = a.model || 'sonnet';
+  const chip = $('span', 'tm-chip', model.value),
+    head = $('div', 'tm-head'),
+    tt = $('div', 'tm-id');
+  model.addEventListener('change', () => (chip.textContent = model.value));
+  tt.append($('b', null, who), $('span', null, ROLE[who] || 'Bicho'));
+  head.append(av(who), tt, chip);
+  c.classList.add('tm-agent');
   c.append(
-    cardHead(who, who, ROLE[who] || 'Bicho'),
+    head,
     field('Cuándo usarlo', desc, 'Capi lee esto para decidir a quién le encarga cada cosa'),
     field('Personalidad e instrucciones', prompt),
     field('Modelo', model),
@@ -265,15 +272,15 @@ function fillTeam(d) {
       .filter(([, a]) => a && typeof a === 'object')
       .map(([k, a]) => agentCard(k, a)),
   };
-  const grid = $('div', 'agents');
+  const grid = $('div', 'agents tm-grid');
   teamForm.agents.forEach((p) => grid.append(p.el));
-  body.append(teamForm.about.el, teamForm.capi.el, $('h2', null, 'Los bichos'), grid);
+  body.append(teamForm.about.el, teamForm.capi.el, $('h2', 'tm-h2', 'Los bichos'), grid);
 }
 
 async function openTeam(reload) {
   const M = document.getElementById('main');
   if (!teamView) {
-    teamView = $('div', 'team');
+    teamView = $('div', 'team tm-view');
     teamView.append(
       $('h1', null, 'Equipo'),
       $(
